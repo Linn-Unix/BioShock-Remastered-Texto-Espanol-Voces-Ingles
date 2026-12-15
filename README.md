@@ -25,7 +25,7 @@ Los tres archivos deben estar **en la misma carpeta**.
 3. **Descarga** el `.zip` desde la sección [Releases](../../releases) y **extráelo** en cualquier carpeta (por ejemplo, el Escritorio). No lo ejecutes desde dentro del `.zip`.
 4. **Haz doble clic en `APLICAR_parche.bat`.**
 5. Espera el mensaje **"Listo: 24 archivos parcheados"**. Si ves avisos amarillos, revisa la sección de problemas.
-6. **Abre el juego.** Debería estar con voces y textos en español.
+6. **Abre el juego.** Debería tener **textos y subtítulos en español y voces en inglés**.
 
 ### Si algo sale mal o quieres volver al original
 
