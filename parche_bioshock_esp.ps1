@@ -1,5 +1,10 @@
-# BioShock Remastered - Parche de audio y textos en espanol
-# Requisito: el juego debe estar instalado en espanol (trae los archivos *_esp).
+# BioShock Remastered - Textos en espanol con voces en ingles
+# Requisito: el juego debe estar instalado en ESPANOL en Steam.
+#
+# Idea: el juego en espanol carga los archivos "*_esp". Este script borra
+# (mueve a respaldo) los archivos de voz en espanol y renombra los de ingles
+# con el nombre "esp", asi el juego los carga creyendo que son los de espanol.
+# Los textos (Localizedesp.lbf) no se tocan y quedan en espanol.
 #
 # Uso:
 #   parche_bioshock_esp.ps1                      -> aplica el parche
@@ -7,8 +12,7 @@
 #   parche_bioshock_esp.ps1 -GameDir "D:\ruta"   -> ruta manual del juego
 #
 # Los archivos que se "borran" no se borran: se mueven a una carpeta de respaldo
-# (_backup_parche_esp) dentro de ContentBaked\pc. Mover en el mismo disco es
-# instantaneo y no ocupa espacio extra.
+# (_backup_parche_esp) dentro de ContentBaked\pc.
 
 param(
     [string]$GameDir,
@@ -68,7 +72,7 @@ foreach ($d in @($sounds, $maps)) {
 
 Write-Host "Juego: $GameDir" -ForegroundColor Cyan
 
-# ---------- Lista de pares: (archivo original, archivo espanol) ----------
+# ---------- Pares: Orig = archivo en ingles, Esp = archivo en espanol ----------
 $pares = @()
 foreach ($id in $audioIds) {
     $pares += [pscustomobject]@{
@@ -89,24 +93,24 @@ foreach ($n in $niveles) {
 if (-not $Restaurar) {
     $ok = 0; $omitidos = 0
     foreach ($p in $pares) {
-        $orig = Join-Path $p.Dir $p.Orig
-        $esp  = Join-Path $p.Dir $p.Esp
+        $orig = Join-Path $p.Dir $p.Orig   # ingles
+        $esp  = Join-Path $p.Dir $p.Esp    # espanol
 
-        if (-not (Test-Path $esp)) {
-            Write-Warning "Falta $($p.Esp) (juego no esta en espanol o ya esta parcheado). Omito."
+        if (-not (Test-Path $orig)) {
+            Write-Warning "Falta $($p.Orig) (ya esta parcheado?). Omito."
             $omitidos++
             continue
         }
 
-        # 1) mover el original (ingles) al respaldo
-        if (Test-Path $orig) {
+        # 1) mover el archivo en espanol al respaldo
+        if (Test-Path $esp) {
             New-Item -ItemType Directory -Force -Path $p.Bk | Out-Null
-            $destino = Join-Path $p.Bk $p.Orig
+            $destino = Join-Path $p.Bk $p.Esp
             if (Test-Path $destino) { Remove-Item $destino -Force }
-            Move-Item $orig $destino
+            Move-Item $esp $destino
         }
-        # 2) el archivo espanol pasa a ocupar el nombre del original
-        Rename-Item $esp $p.Orig
+        # 2) el archivo en ingles toma el nombre "esp"
+        Rename-Item $orig $p.Esp
         $ok++
     }
     Write-Host ""
@@ -121,17 +125,17 @@ if (-not (Test-Path $bkRoot)) { throw "No hay respaldo en $bkRoot. No hay nada q
 
 $ok = 0
 foreach ($p in $pares) {
-    $orig    = Join-Path $p.Dir $p.Orig
-    $esp     = Join-Path $p.Dir $p.Esp
-    $enResp  = Join-Path $p.Bk  $p.Orig
+    $orig   = Join-Path $p.Dir $p.Orig
+    $esp    = Join-Path $p.Dir $p.Esp
+    $enResp = Join-Path $p.Bk  $p.Esp
 
     if (-not (Test-Path $enResp)) { continue }
 
-    if ((Test-Path $orig) -and -not (Test-Path $esp)) {
-        Rename-Item $orig $p.Esp        # el espanol vuelve a su nombre original
+    if ((Test-Path $esp) -and -not (Test-Path $orig)) {
+        Rename-Item $esp $p.Orig        # el ingles vuelve a su nombre
     }
-    if (-not (Test-Path $orig)) {
-        Move-Item $enResp $orig         # el ingles vuelve a su sitio
+    if (-not (Test-Path $esp)) {
+        Move-Item $enResp $esp          # el espanol vuelve a su sitio
         $ok++
     }
 }
