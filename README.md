@@ -2,7 +2,7 @@
 
 Script para Windows que automatiza la guía de la comunidad de Steam para jugar **BioShock Remastered** con **textos en español y voces en inglés**, algo que el juego no permite elegir (solo ofrece todo en inglés o todo en español). Hace en segundos lo que la guía manual pide hacer a mano: mover, borrar y renombrar decenas de archivos.
 
-> **Importante:** el juego debe estar **instalado en español** (en Steam: clic derecho en el juego → Propiedades → Idioma → Español). Si no, los archivos `*_esp` no existen y el parche no tiene nada que aplicar.
+> **Importante:** configura el juego en **español** en Steam (clic derecho en el juego → Propiedades → Idioma → Español) **antes** de aplicar el parche. Con otro idioma el parche podría no tener efecto o dejar al juego sin archivos que necesita; si pasa, usa `RESTAURAR_original.bat`.
 
 ---
 
